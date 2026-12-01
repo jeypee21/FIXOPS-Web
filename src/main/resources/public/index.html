@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>FIXOPS</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<aside class="sidebar">
+    <div class="logo">FIX<span>OPS</span></div>
+    <div class="tag">Computer Repair Shop</div>
+    <nav>
+        <button class="nav active" data-page="dashboard">Dashboard</button>
+        <div class="group">Customer Management</div>
+        <button class="nav" data-page="customers">Customers</button>
+        <div class="group">Repair Management</div>
+        <button class="nav" data-page="repairs">Repairs</button>
+    </nav>
+    <div class="userbox">
+        <div class="who">Logged in as<br><b id="whoami">admin</b></div>
+        <button class="btn ghost sm" id="logoutBtn">Logout</button>
+    </div>
+</aside>
+
+<main>
+    <h1 id="pageTitle">Dashboard</h1>
+
+    <!-- DASHBOARD -->
+    <section id="dashboard" class="page active">
+        <div class="cards" id="cards"></div>
+        <div class="panel">
+            <h2>Recent Activity</h2>
+            <table><thead><tr><th>ID</th><th>Customer</th><th>Device</th><th>Status</th><th>Cost</th></tr></thead>
+                <tbody id="recentBody"></tbody></table>
+        </div>
+    </section>
+
+    <!-- CUSTOMERS -->
+    <section id="customers" class="page">
+        <div class="panel">
+            <h2 id="custFormTitle">Add Customer</h2>
+            <form id="custForm" class="form">
+                <input id="cName" placeholder="Customer name" required>
+                <input id="cPhone" placeholder="Phone" required>
+                <input id="cAddress" placeholder="Address" required>
+                <div class="btns">
+                    <button class="btn" type="submit" id="custSave">Save</button>
+                    <button class="btn ghost" type="button" id="custClear">Clear</button>
+                </div>
+            </form>
+        </div>
+        <div class="panel">
+            <div class="row"><h2>Customers</h2><input class="search" id="custSearch" placeholder="Search name, phone or ID..."></div>
+            <table><thead><tr><th>ID</th><th>Name</th><th>Phone</th><th>Address</th><th>Actions</th></tr></thead>
+                <tbody id="custBody"></tbody></table>
+        </div>
+    </section>
+
+    <!-- REPAIRS -->
+    <section id="repairs" class="page">
+        <div class="panel">
+            <h2>Add Repair</h2>
+            <form id="repForm" class="form">
+                <select id="rCustomer" required></select>
+                <input id="rDevice" placeholder="Device type (e.g. Laptop)" required>
+                <input id="rProblem" placeholder="Problem description" required>
+                <input id="rCost" type="number" min="0" step="0.01" placeholder="Repair cost" required>
+                <div class="btns">
+                    <button class="btn" type="submit">Save Repair</button>
+                    <button class="btn ghost" type="reset">Clear</button>
+                </div>
+            </form>
+        </div>
+        <div class="panel">
+            <div class="row"><h2>Repairs</h2><input class="search" id="repSearch" placeholder="Search repair ID, customer or device..."></div>
+            <table><thead><tr><th>Repair ID</th><th>Customer</th><th>Device</th><th>Problem</th><th>Status</th><th>Cost</th><th>Date</th><th>Actions</th></tr></thead>
+                <tbody id="repBody"></tbody></table>
+        </div>
+    </section>
+</main>
+
+<div id="modal" class="modal hidden">
+    <div class="modal-box">
+        <h2 id="modalTitle">Repair History</h2>
+        <table><thead><tr><th>Repair ID</th><th>Device</th><th>Status</th><th>Cost</th><th>Date</th></tr></thead>
+            <tbody id="modalBody"></tbody></table>
+        <button class="btn ghost" id="modalClose">Close</button>
+    </div>
+</div>
+<div id="toast" class="toast"></div>
+<script src="app.js"></script>
+</body>
+</html>

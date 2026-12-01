@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>FIXOPS – Login</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .hidden{display:none!important}
+        .code-input{text-align:center;letter-spacing:12px;font:700 30px 'Orbitron',Consolas,monospace;padding:12px}
+        .hint{color:var(--muted);text-align:center;font-size:15px;margin-bottom:16px}
+        .show{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:15px;cursor:pointer;margin:-4px 0 10px;user-select:none}
+        .show input{width:auto;margin:0;accent-color:var(--cyan);cursor:pointer}
+        .show:hover{color:var(--cyan)}
+        .link{background:none;border:none;color:var(--muted);cursor:pointer;font:600 15px 'Rajdhani',sans-serif;margin-top:14px;width:100%}
+        .link:hover{color:var(--cyan)}
+    </style>
+</head>
+<body>
+<div class="login-wrap">
+    <div class="login-card">
+        <div class="logo">FIX<span>OPS</span></div>
+
+        <!-- STEP 1: username + password -->
+        <form id="stepPassword">
+            <div class="tag">Administrator Login</div>
+            <input id="user" placeholder="Username" autocomplete="username" required autofocus>
+            <input id="pass" type="password" placeholder="Password" autocomplete="current-password" required>
+            <label class="show"><input type="checkbox" id="showPass"> Show password</label>
+            <div class="login-err" id="err1"></div>
+            <button class="btn" type="submit">LOGIN</button>
+        </form>
+
+        <!-- STEP 2: 6-digit authenticator code (lalabas lang kapag hiniling ng server) -->
+        <form id="stepCode" class="hidden">
+            <div class="tag">Two-Factor Verification</div>
+            <div class="hint">Ilagay ang 6-digit code mula sa iyong authenticator app.</div>
+            <input id="code" class="code-input" inputmode="numeric" pattern="[0-9]{6}" maxlength="6"
+                   placeholder="••••••" autocomplete="one-time-code" required>
+            <div class="login-err" id="err2"></div>
+            <button class="btn" type="submit">VERIFY</button>
+            <button class="link" type="button" id="backBtn">&larr; Back to login</button>
+        </form>
+    </div>
+</div>
+
+<script>
+    const $ = (id) => document.getElementById(id);
+
+    async function post(url, body) {
+        const res = await fetch(url, {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(body)});
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(data.error || 'Login failed');
+        return data;
+    }
+    function showStep(codeStep) {
+        $('stepPassword').classList.toggle('hidden', codeStep);
+        $('stepCode').classList.toggle('hidden', !codeStep);
+        $('err1').textContent = $('err2').textContent = '';
+        if (codeStep) { $('code').value = ''; $('code').focus(); } else { $('pass').value = ''; $('pass').focus(); }
+    }
+
+    // Show / hide password
+    $('showPass').onchange = () => { $('pass').type = $('showPass').checked ? 'text' : 'password'; };
+
+    $('stepPassword').onsubmit = async (e) => {
+        e.preventDefault();
+        $('err1').textContent = '';
+        try {
+            const r = await post('/api/login', {username: $('user').value.trim(), password: $('pass').value});
+            if (r.needsCode) showStep(true);          // hinihingi ng server ang 6-digit code
+            else location.href = 'index.html';        // walang 2FA -> diretso sa dashboard
+        } catch (ex) { $('err1').textContent = ex.message; }
+    };
+
+    // numbers lang, hanggang 6 digits; auto-submit kapag kumpleto
+    $('code').oninput = () => {
+        $('code').value = $('code').value.replace(/\D/g, '').slice(0, 6);
+        if ($('code').value.length === 6) $('stepCode').requestSubmit();
+    };
+
+    $('stepCode').onsubmit = async (e) => {
+        e.preventDefault();
+        $('err2').textContent = '';
+        try {
+            await post('/api/login/verify', {code: $('code').value});
+            location.href = 'index.html';
+        } catch (ex) { $('err2').textContent = ex.message; $('code').value = ''; $('code').focus(); }
+    };
+
+    $('backBtn').onclick = () => showStep(false);
+</script>
+</body>
+</html>
