@@ -6,19 +6,33 @@ import java.util.*;
 
 public class Database {
 
-    private static final String URL =
-            System.getenv().getOrDefault(
-                    "DB_URL",
-                    "jdbc:mysql://localhost:3306/computer_repair_shop"
-            );
+    private static String getEnv(String key, String fallback) {
+        String value = System.getenv(key);
+        return (value == null || value.isBlank()) ? fallback : value;
+    }
 
-    private static final String USER =
-            System.getenv().getOrDefault("DB_USER", "root");
+    private static final String URL = getEnv(
+            "DB_URL",
+            "jdbc:mysql://" +
+                    getEnv("MYSQLHOST", "localhost") + ":" +
+                    getEnv("MYSQLPORT", "3306") + "/" +
+                    getEnv("MYSQLDATABASE", "computer_repair_shop") +
+                    "?serverTimezone=UTC&sslMode=PREFERRED"
+    );
 
-    private static final String PASS =
-            System.getenv().getOrDefault("DB_PASSWORD", "");
+    private static final String USER = getEnv(
+            "DB_USER",
+            getEnv("MYSQLUSER", "root")
+    );
 
+    private static final String PASS = getEnv(
+            "DB_PASSWORD",
+            getEnv("MYSQLPASSWORD", "")
+    );
     public static Connection get() throws SQLException {
+        System.out.println("MYSQL URL: " + URL);
+        System.out.println("MYSQL USER: " + USER);
+
         return DriverManager.getConnection(URL, USER, PASS);
     }
 
