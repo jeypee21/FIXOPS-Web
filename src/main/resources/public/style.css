@@ -1524,3 +1524,37 @@
             right: 0;
         }
     }
+
+    /* DASHBOARD NOTIFICATION POSITION */
+
+    main > .topbar .dashboard-notification {
+        position: relative;
+        flex: 0 0 45px;
+        width: 45px;
+        margin-left: 20px;
+    }
+
+    main > .topbar .dashboard-notification .notification-btn {
+        display: flex;
+        width: 45px;
+        height: 45px;
+        margin: 0;
+    }
+
+    main > .topbar .dashboard-notification .notification-dropdown {
+        position: absolute;
+        top: 55px;
+        right: 0;
+        left: auto;
+        z-index: 10000;
+        max-width: calc(100vw - 40px);
+    }
+    /* SHOW DASHBOARD NOTIFICATION ONLY ON DASHBOARD */
+
+    main > .topbar .dashboard-notification {
+        display: none;
+    }
+
+    main:has(> #dashboard.active) > .topbar .dashboard-notification {
+        display: block;
+    }

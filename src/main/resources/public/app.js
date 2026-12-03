@@ -1498,12 +1498,11 @@ function renderActivityLogs() {
 
 let notificationsData = [];
 
+// LOAD NOTIFICATIONS
 async function loadNotifications() {
     try {
         notificationsData = await api('/api/notifications');
-
         renderNotifications();
-
     } catch (e) {
         toast(e.message, true);
     }
@@ -1512,35 +1511,45 @@ async function loadNotifications() {
 // RENDER NOTIFICATIONS
 function renderNotifications() {
 
-    const unread = notificationsData.filter(n =>
-        !n.is_read
-    ).length;
+    const unread = notificationsData.filter(n => !n.is_read).length;
 
-    $('#notificationCount').textContent = unread;
-    $('#notificationTotal').textContent = unread + ' new';
+    const locations = [
+        {
+            btn: 'dashboardNotificationBtn',
+            count: 'dashboardNotificationCount',
+            total: 'dashboardNotificationTotal',
+            list: 'dashboardNotificationList'
+        }
+    ];
 
-    if (unread === 0) {
-        $('#notificationCount').style.display = 'none';
-    } else {
-        $('#notificationCount').style.display = 'flex';
-    }
+    locations.forEach(loc => {
 
-    if (notificationsData.length === 0) {
-        $('#notificationList').innerHTML = `
+        const count = document.getElementById(loc.count);
+        const total = document.getElementById(loc.total);
+        const list = document.getElementById(loc.list);
+
+        if (!count || !total || !list) return;
+
+        count.textContent = unread;
+        count.style.display = unread === 0 ? 'none' : 'flex';
+        total.textContent = unread + ' new';
+
+        if (notificationsData.length === 0) {
+            list.innerHTML = `
             <div class="notification-empty">
                 No notifications yet.
             </div>
         `;
-        return;
-    }
+            return;
+        }
 
-    $('#notificationList').innerHTML = notificationsData.map(n => {
+        list.innerHTML = notificationsData.map(n => {
 
-        const date = n.created_at
-            ? new Date(n.created_at).toLocaleString()
-            : 'N/A';
+            const date = n.created_at
+                ? new Date(n.created_at).toLocaleString()
+                : 'N/A';
 
-        return `
+            return `
             <div class="notification-item ${n.is_read ? '' : 'unread'}"
                  data-id="${Number(n.notification_id)}">
 
@@ -1554,28 +1563,33 @@ function renderNotifications() {
 
             </div>
         `;
-
-    }).join('');
+        }).join('');
+    });
 }
 
-// TOGGLE NOTIFICATION DROPDOWN
-$('#notificationBtn').onclick = async () => {
+// TOGGLE DASHBOARD NOTIFICATION
+document.getElementById('dashboardNotificationBtn').onclick = async () => {
 
-    $('#notificationDropdown').classList.toggle('hidden');
+    const dropdown = document.getElementById('dashboardNotificationDropdown');
 
-    if (!$('#notificationDropdown').classList.contains('hidden')) {
+    dropdown.classList.toggle('hidden');
+
+    if (!dropdown.classList.contains('hidden')) {
         await loadNotifications();
     }
 };
 
-// MARK NOTIFICATION AS READ
-$('#notificationList').onclick = async (e) => {
+// MARK NOTIFICATION AS READ AND CLOSE DROPDOWNS
+async function markNotificationAsRead(e) {
 
     const item = e.target.closest('.notification-item');
 
     if (!item) return;
 
     const id = item.dataset.id;
+
+    document.getElementById('notificationDropdown')?.classList.add('hidden');
+    document.getElementById('dashboardNotificationDropdown')?.classList.add('hidden');
 
     try {
         await api(`/api/notifications/${id}/read`, {
@@ -1587,7 +1601,9 @@ $('#notificationList').onclick = async (e) => {
     } catch (e) {
         toast(e.message, true);
     }
-};
+}
+
+document.getElementById('dashboardNotificationList').onclick = markNotificationAsRead;
 
         // AUTO REFRESH NOTIFICATIONS EVERY 10 SECONDS
 setInterval(() => {
