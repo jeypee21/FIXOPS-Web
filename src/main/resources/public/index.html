@@ -95,27 +95,6 @@
     <!-- TOPBAR -->
     <div class="topbar">
         <h1 id="pageTitle">Dashboard</h1>
-
-        <button type="button" class="notification-btn" id="notificationBtn">
-            <i data-lucide="bell"></i>
-            <span class="notification-count" id="notificationCount">0</span>
-        </button>
-
-                    <!-- NOTIFICATION DROPDOWN -->
-        <div class="notification-dropdown hidden" id="notificationDropdown">
-
-            <div class="notification-header">
-                <h3>Notifications</h3>
-                <span id="notificationTotal">0 new</span>
-            </div>
-
-            <div class="notification-list" id="notificationList">
-                <div class="notification-empty">
-                    No notifications yet.
-                </div>
-            </div>
-
-        </div>
     </div>
 
     <!-- DASHBOARD -->
@@ -222,7 +201,6 @@
                     <th>Repair ID</th>
                     <th>Customer</th>
                     <th>Device</th>
-                    <th>Tracking Number</th>
                     <th>Problem</th>
                     <th>Status</th>
                     <th>Cost</th>
@@ -233,9 +211,6 @@
                 <tbody id="repBody"></tbody>
             </table>
         </div>
-    </section>
-
-
     </section>
 
     <!-- REPAIR TRACKING -->
@@ -546,8 +521,8 @@
                 </p>
 
                 <span id="twoFactorStatus" class="status-badge">
-                    Not Enabled
-                </span>
+                Not Enabled
+            </span>
             </div>
 
             <button type="button" id="setup2FAButton">
@@ -583,47 +558,74 @@
             </div>
         </div>
     </section>
+
+
+        <!-- ACTIVITY LOGS -->
+        <section id="activityLogs" class="page">
+            <div class="section-header activity-header">
+
+                <div class="activity-heading">
+                    <h2>
+                        <i data-lucide="clipboard-list" class="heading-icon"></i>
+                        Activity Logs
+                    </h2>
+
+                    <p>Monitor all administrator activities in FIXOPS.</p>
+                </div>
+
+                <div class="activity-notification">
+                    <button type="button" class="notification-btn" id="notificationBtn">
+                        <i data-lucide="bell"></i>
+                        <span class="notification-count" id="notificationCount">0</span>
+                    </button>
+
+                    <!-- NOTIFICATION DROPDOWN -->
+                    <div class="notification-dropdown hidden" id="notificationDropdown">
+                        <div class="notification-header">
+                            <h3>Notifications</h3>
+                            <span id="notificationTotal">0 new</span>
+                        </div>
+
+                        <div class="notification-list" id="notificationList">
+                            <div class="notification-empty">
+                                No notifications yet.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="settings-card">
+                <input
+                        type="text"
+                        id="activitySearch"
+                        placeholder="Search username, action, or details..."
+                >
+
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                        <tr>
+                            <th>Admin</th>
+                            <th>Action</th>
+                            <th>Details</th>
+                            <th>Date & Time</th>
+                        </tr>
+                        </thead>
+
+                        <tbody id="activityLogsBody">
+                        <tr>
+                            <td colspan="4">Loading activity logs...</td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
 </main>
-</section>
 
-<!-- ACTIVITY LOGS -->
-<section id="activityLogs" class="page">
-    <div class="section-header">
-        <h2>
-            <i data-lucide="clipboard-list" class="heading-icon"></i>
-            Activity Logs
-        </h2>
-
-        <p>Monitor all administrator activities in FIXOPS.</p>
-    </div>
-
-    <div class="settings-card">
-        <input
-                type="text"
-                id="activitySearch"
-                placeholder="Search username, action, or details..."
-        >
-
-        <div class="table-wrap">
-            <table>
-                <thead>
-                <tr>
-                    <th>Admin</th>
-                    <th>Action</th>
-                    <th>Details</th>
-                    <th>Date & Time</th>
-                </tr>
-                </thead>
-
-                <tbody id="activityLogsBody">
-                <tr>
-                    <td colspan="4">Loading activity logs...</td>
-                </tr>
-                </tbody>
-            </table>
-        </div>
-    </div>
-</section>
 
                       <!-- REPAIR HISTORY MODAL -->
 <div id="modal" class="modal hidden">

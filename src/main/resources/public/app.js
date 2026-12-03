@@ -352,7 +352,6 @@ async function loadCustomerOptions() {
         toast(e.message, true);
     }
 }
-
 async function loadRepairs() {
     try {
         const rows = await api(
@@ -373,18 +372,6 @@ async function loadRepairs() {
                     </td>
 
                     <td>${esc(r.device_type)}</td>
-
-                    <td>
-                        ${esc(r.tracking_number || 'N/A')}
-
-                        ${r.tracking_number
-                    ? `<button class="btn sm"
-                                onclick="copyRepairTracking('${esc(r.tracking_number)}')">
-                                Copy
-                               </button>`
-                    : ''
-                }
-                    </td>
 
                     <td>${esc(r.problem_description)}</td>
 
@@ -411,7 +398,7 @@ async function loadRepairs() {
                 </tr>`
             ).join('')
             : `<tr>
-                <td colspan="9" class="empty">No repairs found</td>
+                <td colspan="8" class="empty">No repairs found</td>
             </tr>`;
 
         refreshIcons();

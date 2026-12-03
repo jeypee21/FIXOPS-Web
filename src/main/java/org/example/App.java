@@ -44,8 +44,9 @@ public class App {
             );
 
         }).start("0.0.0.0", port);
-        // ---------- LOGIN ----------
-        // Bawal pumasok sa kahit anong /api maliban kung naka-login
+
+                                       // ---------- LOGIN ----------
+
         app.before("/api/*", ctx -> {
             String p = ctx.path();
             if (p.equals("/api/login")
@@ -139,7 +140,7 @@ public class App {
                 return;
             }
 
-            // Check 2FA only when it is enabled
+                            // Check 2FA only when it is enabled
 
             boolean is2FAEnabled = Boolean.TRUE.equals(found.get(0).get("totp_enabled"));
 
@@ -164,7 +165,7 @@ public class App {
 
         });
 
-        // ---------- LOGIN 2FA VERIFICATION ----------
+                       // ---------- LOGIN 2FA VERIFICATION ----------
         app.post("/api/login/verify", ctx -> {
 
             String username = ctx.sessionAttribute("pending2fa");
@@ -253,7 +254,7 @@ public class App {
             ));
         });
 
-        // ---------- 2FA STATUS ----------
+                                // ---------- 2FA STATUS ----------
         app.get("/api/2fa/status", ctx -> {
 
             String username = ctx.sessionAttribute("admin");
@@ -280,7 +281,7 @@ public class App {
         });
 
 
-        // ---------- 2FA SETUP ----------
+                              // ---------- 2FA SETUP ----------
 
         app.post("/api/2fa/setup", ctx -> {
 
@@ -331,7 +332,7 @@ public class App {
 
 
 
-        // ---------- 2FA VERIFY SETUP ----------
+                              // ---------- 2FA VERIFY SETUP ----------
         app.post("/api/2fa/verify-setup", ctx -> {
             String username = ctx.sessionAttribute("admin");
 
@@ -373,14 +374,14 @@ public class App {
         });
 
 
-            // ---------- CHECK LOGIN SESSION ----------
+                   // ---------- CHECK LOGIN SESSION ----------
         app.get("/api/me", ctx -> {
             String user = ctx.sessionAttribute("admin");
 
             ctx.json(Map.of("username", user));
         });
 
-              // ---------- LOGOUT ----------
+                    // ---------- LOGOUT ----------
         app.post("/api/logout", ctx -> {
 
             String username = ctx.sessionAttribute("admin");
@@ -398,7 +399,7 @@ public class App {
             ctx.json(Map.of("message", "Logged out successfully"));
         });
 
-                // ---------- DASHBOARD ----------
+                          // ---------- DASHBOARD ----------
         app.get("/api/dashboard", ctx -> {
             Map<String, Object> d = new LinkedHashMap<>();
             d.put("customers", Database.query("SELECT COUNT(*) c FROM customers").get(0).get("c"));
@@ -414,7 +415,7 @@ public class App {
             ctx.json(d);
         });
 
-        // ---------- CUSTOMERS ----------
+                         // ---------- CUSTOMERS ----------
         app.get("/api/customers", ctx -> {
             String keyword = ctx.queryParamAsClass("search", String.class)
                     .getOrDefault("")
