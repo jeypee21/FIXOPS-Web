@@ -30,9 +30,6 @@ public class Database {
             getEnv("MYSQLPASSWORD", "")
     );
     public static Connection get() throws SQLException {
-        System.out.println("MYSQL URL: " + URL);
-        System.out.println("MYSQL USER: " + USER);
-
         return DriverManager.getConnection(URL, USER, PASS);
     }
 
