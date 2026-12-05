@@ -1,3 +1,15 @@
+# Sensitive files and dependencies
+node_modules/
+.env
+.env.*
+!.env.example
+
+target/
+!.mvn/wrapper/maven-wrapper.jar
+!**/src/main/**/target/
+!**/src/test/**/target/
+.kotlin
+
 target/
 !.mvn/wrapper/maven-wrapper.jar
 !**/src/main/**/target/
